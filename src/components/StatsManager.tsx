@@ -151,23 +151,37 @@ export default function StatsManager() {
                     </Table>
                 )
 
-            // 功能 6: 必推銷品 (Top 3)
+            // 功能 6: 必推銷品 (滯銷榜 Top 3)
             case 6:
                 return (
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-4">
-                        {topProducts.map((p, index) => (
-                            <div key={p.name} className={`p-6 rounded-lg shadow-lg text-white transform transition hover:-translate-y-1 ${index === 0 ? 'bg-gradient-to-br from-yellow-400 to-yellow-600' :
-                                index === 1 ? 'bg-gradient-to-br from-gray-400 to-gray-600' :
-                                    'bg-gradient-to-br from-orange-400 to-red-500'
-                                }`}>
-                                <div className="text-xl font-bold opacity-80 mb-2">TOP {index + 1}</div>
-                                <div className="text-3xl font-extrabold">{p.name}</div>
-                                <div className="mt-4 text-sm font-medium bg-white/20 inline-block px-3 py-1 rounded-full">
-                                    熱銷 {p.total_sold} 件
+                    <div className="space-y-4">
+                        <div className="bg-red-50 border-l-4 border-red-500 p-4 text-red-700">
+                            <p className="font-bold">📢 系統提示：以下產品銷售狀況不佳，請列為優先推銷項目！</p>
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-4">
+                            {topProducts.map((p, index) => (
+                                <div key={p.name} className={`p-6 rounded-lg shadow-lg text-white transform transition hover:-translate-y-1 relative overflow-hidden ${index === 0 ? 'bg-gradient-to-br from-red-500 to-red-700' :  // 第一名 (賣最差) 用深紅色警告
+                                    index === 1 ? 'bg-gradient-to-br from-orange-400 to-orange-600' :
+                                        'bg-gradient-to-br from-yellow-400 to-yellow-600'
+                                    }`}>
+                                    {/* 加上一個急售標籤 */}
+                                    <div className="absolute top-0 right-0 bg-white/20 px-3 py-1 rounded-bl-lg text-xs font-bold tracking-wider">
+                                        需加強推廣
+                                    </div>
+
+                                    <div className="text-xl font-bold opacity-80 mb-2">
+                                        急需推廣 NO.{index + 1}
+                                    </div>
+                                    <div className="text-3xl font-extrabold">{p.name}</div>
+                                    <div className="mt-4 text-sm font-medium bg-white/20 inline-block px-3 py-1 rounded-full">
+                                        {/* 這裡改成顯示滯銷狀況 */}
+                                        {p.total_sold === 0 ? '目前尚未售出！' : `僅售出 ${p.total_sold} 件`}
+                                    </div>
                                 </div>
-                            </div>
-                        ))}
-                        {topProducts.length === 0 && <p className="text-gray-500 col-span-3 text-center">目前無資料</p>}
+                            ))}
+                            {topProducts.length === 0 && <p className="text-gray-500 col-span-3 text-center">目前沒有產品資料</p>}
+                        </div>
                     </div>
                 )
 
@@ -195,7 +209,6 @@ export default function StatsManager() {
                 </select>
             </div>
 
-            {/* 動態渲染內容區域 */}
             <div className="animate-fade-in">
                 {renderTable()}
             </div>

@@ -72,7 +72,7 @@ export default function SalesManager() {
             const result = await res.json()
             if (!res.ok) throw new Error(result.error)
 
-            // 成功後：清空表單、重抓資料(更新庫存和列表)
+            // 成功後 清空表單、重抓資料(更新庫存和列表)
             setQuantity(1)
             setSelectedProd('')
             fetchData()
@@ -105,7 +105,7 @@ export default function SalesManager() {
 
     return (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {/* 左邊 (1/3)：POS 結帳櫃檯 */}
+            {/* 結帳區 */}
             <div className="lg:col-span-1 bg-white p-6 rounded-lg shadow-md h-fit border-t-4 border-blue-600">
                 <h2 className="text-xl font-bold mb-6 text-gray-800 flex items-center">
                     銷售管理系統
@@ -121,7 +121,7 @@ export default function SalesManager() {
                         >
                             <option value="">-- 選擇員工 --</option>
                             {employees
-                                .filter(e => e.is_active === 1) // <--- 加入這行！只顯示在職的
+                                .filter(e => e.is_active === 1) // 只顯示在職的
                                 .map(e => (
                                     <option key={e.id} value={e.id}>{e.name}</option>
                                 ))}
@@ -174,7 +174,7 @@ export default function SalesManager() {
                 </form>
             </div>
 
-            {/* 右邊 (2/3)：銷售紀錄列表 */}
+            {/* 銷售紀錄列表 */}
             <div className="lg:col-span-2 bg-white rounded-lg shadow-md overflow-hidden">
                 <div className="p-4 border-b bg-gray-50 flex justify-between items-center">
                     <h2 className="font-bold text-gray-800">最近銷售紀錄</h2>
@@ -202,17 +202,17 @@ export default function SalesManager() {
                                 <tr key={sale.id} className={sale.status === 'refunded' ? 'bg-red-50' : 'hover:bg-gray-50'}>
                                     <td className="px-4 py-3 text-gray-500">#{sale.id}</td>
 
-                                    {/* 時間：如果不希望時間斷行，也可以加 whitespace-nowrap */}
+                                    {/* 時間*/}
                                     <td className="px-4 py-3 text-gray-500 whitespace-nowrap">
                                         {new Date(sale.sale_at).toLocaleString()}
                                     </td>
 
-                                    {/* 員工名字：加上 whitespace-nowrap 防止斷行 */}
+                                    {/* 員工名字*/}
                                     <td className="px-4 py-3 whitespace-nowrap font-medium text-gray-700">
                                         {sale.employee_name}
                                     </td>
 
-                                    {/* 產品名稱：加上 whitespace-nowrap */}
+                                    {/* 產品名稱*/}
                                     <td className="px-4 py-3 whitespace-nowrap text-gray-700">
                                         {sale.product_name}
                                     </td>
@@ -220,7 +220,7 @@ export default function SalesManager() {
                                     <td className="px-4 py-3">x{sale.quantity}</td>
                                     <td className="px-4 py-3 font-medium">${sale.total_price}</td>
 
-                                    {/* 狀態標籤：加上 whitespace-nowrap 讓標籤保持橢圓形 */}
+                                    {/* 狀態標籤*/}
                                     <td className="px-4 py-3 text-center whitespace-nowrap">
                                         {sale.status === 'valid' ? (
                                             <span className="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs inline-block">
